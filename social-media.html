@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Social Media · Tobias Imhof</title>
+  <meta name="description" content="Social Media: eine Onboarding-Kampagne für Azubis, entworfen für ein fiktives Unternehmen." />
+  <!-- Link-Vorschau: Karte mit Bild, wenn der Link per Mail, Messenger oder Teams
+       geteilt wird. Die Adressen muessen absolut sein, sonst findet der Dienst das Bild nicht. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Tobias Imhof" />
+  <meta property="og:title" content="Social Media · Tobias Imhof" />
+  <meta property="og:description" content="Social Media: eine Onboarding-Kampagne für Azubis, entworfen für ein fiktives Unternehmen." />
+  <meta property="og:url" content="https://tobiasimhof.github.io/Portfolio/social-media.html" />
+  <meta property="og:image" content="https://tobiasimhof.github.io/Portfolio/assets/og/social-media.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Die ersten drei Folien des Carousels „Erste Schicht“ in Grün, Gelb und Creme" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1c1c1e" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="icons/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2" />
+  <!-- Schrift vorladen: sonst findet der Browser sie erst, wenn das CSS geparst ist. -->
+  <link rel="preload" href="assets/fonts/archivo-wdth-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-hd">
+    <div class="hd-in">
+      <a class="brand" href="index.html">Tobias Imhof</a>
+      <nav class="site-nav" aria-label="Bereiche">
+        <a href="fotografie.html">Fotografie</a>
+        <a href="video.html">Videografie</a>
+        <a href="social-media.html" aria-current="page">Social Media</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 class="page-h">Social Media</h1>
+    <p class="lead">Eine Onboarding-Kampagne für die interne Kommunikation, entworfen für die fiktive Supermarktkette Feldkorb.</p>
+
+    <!-- Fallstudie „Erste Schicht“ (v6). Feldkorb ist erfunden, ebenso alle Namen
+         auf den Grafiken. Auf keinem Motiv sind Menschen zu sehen (Nutzer-Vorgabe,
+         Datenschutz), das Namensschild ersetzt das Portraet. Die Grafiken sind in
+         Canva entstanden, die Texte mit Claude, beides steht unten offen auf der
+         Seite: Fremde Hilfe wird immer benannt. Bilder aus scripts/make_social.py. -->
+    <article class="case">
+      <h2 class="case-h">Erste Schicht</h2>
+      <p class="role">Onboarding-Kampagne für Azubis · Konzept für ein fiktives Unternehmen</p>
+
+      <p class="what">Worum es ging</p>
+      <p class="txt">2024 wurde in Deutschland fast jeder dritte Ausbildungsvertrag vorzeitig gelöst, im Beruf Verkäufer/in sogar 42,1 Prozent. Bei meinem eigenen Ausbildungsstart im Einzelhandel war vieles gut organisiert. Trotzdem musste ich vom ersten Tag an funktionieren und hatte kaum Zeit, von der Schule im Berufsleben anzukommen. In anderen Betrieben habe ich damals mitbekommen, dass viele Azubis in den ersten sechs Monaten wieder gegangen sind, oft weil die Kommunikation im Team oder mit der Leitung nicht funktioniert hat. Für Feldkorb habe ich deshalb eine Kampagne entwickelt, die neue Azubis vom Vertrag bis zum Ende der Probezeit begleitet.</p>
+
+      <p class="what">Die Idee</p>
+      <p class="txt">Der Leitgedanke ist, dass am ersten Tag niemand raten muss. Die Kampagne spricht neben den Azubis auch die Kolleg:innen im Markt an, weil ein guter Start von beiden Seiten abhängt. Auf keinem Motiv sind Menschen zu sehen, das Namensschild ersetzt das Porträt und zieht sich durch alle Formate.</p>
+
+      <h3 class="sec-h">Das Carousel</h3>
+      <p class="txt">Acht Folien für Instagram, die die Fragen vor dem ersten Tag beantworten, von der Uhrzeit bis zur Vergütung.</p>
+
+      <div class="strip" id="strip" tabindex="0" aria-label="Carousel mit acht Folien, waagerecht wischen">
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-01.webp" data-title="Folie 1 · Deine erste Schicht" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-01-t.webp" width="720" height="900" decoding="async"
+               alt="Folie 1: Deine erste Schicht. Ein gelbes Namensschild mit „Hallo, ich bin …“. Alles, was du vor deinem ersten Tag bei Feldkorb wissen musst. Wisch einfach durch." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-02.webp" data-title="Folie 2 · So läuft dein erster Tag" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-02-t.webp" width="720" height="900" decoding="async"
+               alt="Folie 2: So läuft dein erster Tag. 8:00 Sarah holt dich am Personaleingang ab. 8:30 Einmal durch den ganzen Markt. 10:00 Erste Schritte an der Kasse. 12:30 Mittagessen mit deinem Team." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-03.webp" data-title="Folie 3 · Das sind deine Leute" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-03-t.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="Folie 3: Das sind deine Leute. Zwei Namensschilder: Sarah, deine Ausbilderin, und Jonas, dein Buddy aus dem 2. Lehrjahr. Jonas kannst du alles fragen, auch Dinge, die dir vielleicht peinlich sind." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-04.webp" data-title="Folie 4 · Das liegt für dich bereit" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-04-t.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="Folie 4: Das liegt für dich bereit. 2 Shirts, 1 Fleecejacke, dein Namensschild, dein eigener Spind. Bring bequeme Schuhe mit, du bist viel auf den Beinen." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-05.webp" data-title="Folie 5 · Deine Schichten" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-05-t.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="Folie 5: Deine Schichten. Deinen Schichtplan siehst du immer zwei Wochen im Voraus in der App. An Berufsschultagen hast du im Markt frei." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-06.webp" data-title="Folie 6 · Das verdienst du" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-06-t.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="Folie 6: Das verdienst du. 1. Lehrjahr 1.140 Euro, 2. Lehrjahr 1.250 Euro, 3. Lehrjahr 1.390 Euro im Monat. Auf deinen Einkauf bei uns gibt es 10 Prozent Rabatt." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-07.webp" data-title="Folie 7 · Was fast alle fragen" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-07-t.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="Folie 7: Was fast alle fragen. Ich bin krank, wem sage ich Bescheid? Was passiert, wenn meine Kasse nicht stimmt? Wann kann ich Urlaub nehmen? Die Antworten findest du in der App unter „Erste Schicht“." />
+        </button>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-08.webp" data-title="Folie 8 · Bis Montag!" data-sub="Carousel für Instagram, 4:5">
+          <img src="assets/img/erste-schicht-08-t.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="Folie 8: Bis Montag! Wir sehen uns um 8 Uhr am Personaleingang. Namensschild von Jonas, dein Buddy, daneben ein Knopf App öffnen. Wenn vorher noch etwas unklar ist, schreib Jonas einfach an." />
+        </button>
+      </div>
+      <div class="strip-bar">
+        <span class="strip-count" id="stripCount" aria-live="polite">Folie 1 von 8</span>
+        <button class="strip-btn" type="button" id="stripPrev" aria-label="Vorherige Folie">&#8249;</button>
+        <button class="strip-btn" type="button" id="stripNext" aria-label="Nächste Folie">&#8250;</button>
+      </div>
+
+      <h3 class="sec-h">Im Markt</h3>
+      <p class="txt">Für die Belegschaft gibt es eine Willkommensfolie auf dem Infoscreen im Pausenraum und einen Beitrag im Intranet.</p>
+
+      <figure>
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-infoscreen.webp" data-title="Willkommensfolie" data-sub="Infoscreen im Pausenraum, 16:9">
+          <img src="assets/img/erste-schicht-infoscreen.webp" width="1600" height="900" loading="lazy" decoding="async"
+               alt="Infoscreen: Ab heute neu bei uns. Sagt Hallo, wenn ihr sie seht. Vier gelbe Namensschilder: Lena, Kauffrau im Einzelhandel. Emir, Verkäufer. Mia, Kauffrau im Einzelhandel. Tim, Fachkraft für Lagerlogistik." />
+        </button>
+        <figcaption>Willkommensfolie für den Infoscreen im Pausenraum, 16:9</figcaption>
+      </figure>
+
+      <figure class="post">
+        <button class="shot" type="button" data-full="assets/img/erste-schicht-intranet.webp" data-title="Kopfbild Intranet" data-sub="Beitrag für die Belegschaft">
+          <img src="assets/img/erste-schicht-intranet.webp" width="1584" height="528" loading="lazy" decoding="async"
+               alt="Kopfbild: Intern, Erste Schicht. So helft ihr unseren neuen Azubis beim Start. Daneben die vier Namensschilder von Lena, Emir, Mia und Tim." />
+        </button>
+        <div class="post-txt">
+          <p>Ab Montag starten bei uns vier neue Azubis. Für sie ist am Anfang fast alles neu. Mit wenig Aufwand könnt ihr ihnen den Start leichter machen.</p>
+          <p>Lena und Mia machen ihre Ausbildung zur Kauffrau im Einzelhandel, Emir wird Verkäufer und Tim startet als Fachkraft für Lagerlogistik. Ihre Ausbilderin ist Sarah. Jonas aus dem zweiten Lehrjahr ist ihr Buddy und für alle kleinen Fragen da.</p>
+          <ul>
+            <li>Stellt euch mit Namen vor, auch wenn ihr nur kurz vorbeikommt.</li>
+            <li>In der ersten Woche steht niemand von den Neuen allein an der Kasse. Seht ihr doch jemanden allein, sagt bitte Sarah oder der Marktleitung Bescheid.</li>
+            <li>Erklärt lieber einmal zu viel als zu wenig. Fragen wie „Wo stehen die Getränkekisten?“ sind am Anfang völlig normal.</li>
+            <li>Nehmt die Neuen in der Pause mit an euren Tisch.</li>
+          </ul>
+          <p>Ihr erkennt die vier an ihren gelben Namensschildern. Danke, dass ihr mithelft.</p>
+          <p class="gruss">Euer Ausbildungsteam</p>
+        </div>
+        <figcaption>Beitrag im Intranet für die Kolleg:innen im Markt</figcaption>
+      </figure>
+
+      <h3 class="sec-h">Team im Fokus</h3>
+      <p class="txt">Nach vier Wochen erzählt eine Azubi, wie ihr Start gelaufen ist, als Post und als Story.</p>
+
+      <div class="duo">
+        <figure>
+          <button class="shot" type="button" data-full="assets/img/erste-schicht-fokus-post.webp" data-title="Team im Fokus · Post" data-sub="Instagram, 4:5">
+            <img src="assets/img/erste-schicht-fokus-post-t.webp" width="720" height="900" loading="lazy" decoding="async"
+                 alt="Post Team im Fokus, 4 Wochen dabei: Namensschild Lena, Kauffrau im Einzelhandel, 1. Lehrjahr. Drei Zitate: Am ersten Tag wusste ich genau, wo ich hin muss, das hat mir echt die Nervosität genommen. An der Kasse stand Jonas die ganze erste Woche neben mir, ab Tag drei hab ich ihn kaum noch gebraucht. Mein Lieblingsbereich ist bisher Obst und Gemüse, da sieht man sofort, ob man gut gearbeitet hat." />
+          </button>
+          <figcaption>Post, 4:5</figcaption>
+        </figure>
+        <figure>
+          <button class="shot" type="button" data-full="assets/img/erste-schicht-fokus-story.webp" data-title="Team im Fokus · Story" data-sub="Instagram, 9:16">
+            <img src="assets/img/erste-schicht-fokus-story-t.webp" width="506" height="900" loading="lazy" decoding="async"
+                 alt="Dieselbe Geschichte als Story im Hochformat: Namensschild Lena und die drei Zitate untereinander." />
+          </button>
+          <figcaption>Story, 9:16</figcaption>
+        </figure>
+      </div>
+
+      <p class="what">Woran man den Erfolg misst</p>
+      <p class="txt">Den Erfolg würde ich an der Lösungsquote in der Probezeit messen. Früher zeigen ein Kurz-Check nach der ersten Woche und die Weiterempfehlung am Ende der Probezeit, ob die Kampagne ankommt.</p>
+
+      <p class="what">Meine Rolle</p>
+      <p class="txt">Ich habe Fall und Zielgruppe ausgewählt, die Leitplanken festgelegt und alle Entwürfe geprüft und überarbeitet. Konzept, Texte und Visuals sind mit KI-Unterstützung entstanden, mit Claude für Konzept und Texte und mit Canva für die Gestaltung.</p>
+
+      <p class="src">Quellen: <a href="https://www.kofa.de/media/Publikationen/KOFA_Kompakt/KOFA_Kompakt_2-2026_Vertragsloesungen_und_Engpaesse.pdf" rel="noopener">KOFA Kompakt 2/2026, Vertragslösungen und Engpässe</a> · <a href="https://www.ihk.de/blueprint/servlet/resource/blob/1488072/5d022ab3c65df485422ac2cda74c828e/ausbildungsverguetung-data.pdf" rel="noopener">IHK-Übersicht der tariflichen Ausbildungsvergütungen</a></p>
+    </article>
+  </main>
+
+  <!-- Lightbox: ein einziges Overlay fuer alle Grafiken der Seite, wie auf der
+       Fotografie-Seite. Blaettert in Dokumentreihenfolge durch alle .shot. -->
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <div class="lb-bar">
+      <span class="lb-count" id="lbCount"></span>
+      <button class="lb-btn" type="button" id="lbPrev" aria-label="Vorheriges Bild">&#8249;</button>
+      <button class="lb-btn" type="button" id="lbNext" aria-label="Nächstes Bild">&#8250;</button>
+      <button class="lb-btn" type="button" id="lbClose" aria-label="Schließen">&#10005;</button>
+    </div>
+    <figure class="lb-fig">
+      <img id="lbImg" src="" alt="" />
+      <figcaption class="lb-cap" id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <footer class="site-ft">
+    <div class="ft-in">
+      <a href="index.html">Zurück zur Übersicht</a>
+    </div>
+  </footer>
+
+  <script>
+    // Carousel: Pfeile blaettern um eine Folie, der Zaehler folgt dem Wischen.
+    (function () {
+      var strip = document.getElementById('strip');
+      if (!strip) return;
+      var folien = Array.prototype.slice.call(strip.children);
+      var zaehler = document.getElementById('stripCount');
+      var vor = document.getElementById('stripNext');
+      var zur = document.getElementById('stripPrev');
+      var akt = 0;
+
+      function aktuelle() {
+        // Die Folie, deren linke Kante dem linken Rand am naechsten liegt.
+        var links = strip.getBoundingClientRect().left;
+        var best = 0, abst = Infinity;
+        folien.forEach(function (f, n) {
+          var d = Math.abs(f.getBoundingClientRect().left - links);
+          if (d < abst) { abst = d; best = n; }
+        });
+        return best;
+      }
+
+      function anzeigen() {
+        akt = aktuelle();
+        var amEnde = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+        zaehler.textContent = 'Folie ' + (amEnde ? folien.length : akt + 1) + ' von ' + folien.length;
+        zur.disabled = strip.scrollLeft <= 2;
+        vor.disabled = amEnde;
+      }
+
+      function gehe(n) {
+        n = Math.max(0, Math.min(folien.length - 1, n));
+        strip.scrollTo({ left: folien[n].offsetLeft - folien[0].offsetLeft, behavior: 'smooth' });
+      }
+
+      vor.addEventListener('click', function () { gehe(akt + 1); });
+      zur.addEventListener('click', function () { gehe(akt - 1); });
+      strip.addEventListener('keydown', function (e) {
+        if (e.target !== strip) return;
+        if (e.key === 'ArrowRight') { gehe(akt + 1); e.preventDefault(); }
+        else if (e.key === 'ArrowLeft') { gehe(akt - 1); e.preventDefault(); }
+      });
+      var t = null;
+      strip.addEventListener('scroll', function () {
+        if (t) cancelAnimationFrame(t);
+        t = requestAnimationFrame(anzeigen);
+      }, { passive: true });
+      window.addEventListener('resize', anzeigen);
+      anzeigen();
+    })();
+
+    // Lightbox, gleicher Ablauf wie auf der Fotografie-Seite.
+    (function () {
+      var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+      if (!shots.length) return;
+
+      var lb = document.getElementById('lb');
+      var img = document.getElementById('lbImg');
+      var cap = document.getElementById('lbCap');
+      var count = document.getElementById('lbCount');
+      var btnPrev = document.getElementById('lbPrev');
+      var btnNext = document.getElementById('lbNext');
+      var btnClose = document.getElementById('lbClose');
+      var i = 0;
+      var zurueck = null; // Element, das den Fokus vor dem Oeffnen hatte
+
+      function zeige(n) {
+        i = (n + shots.length) % shots.length;
+        var b = shots[i];
+        var klein = b.querySelector('img');
+        img.src = b.getAttribute('data-full');
+        img.alt = klein ? klein.alt : '';
+        cap.innerHTML = '<b></b>';
+        cap.firstChild.textContent = b.getAttribute('data-title') || '';
+        cap.appendChild(document.createTextNode(b.getAttribute('data-sub') || ''));
+        count.textContent = (i + 1) + ' von ' + shots.length;
+      }
+
+      function oeffne(n) {
+        zurueck = document.activeElement;
+        zeige(n);
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        btnClose.focus();
+      }
+
+      function schliesse() {
+        lb.hidden = true;
+        document.body.style.overflow = '';
+        img.src = '';
+        if (zurueck && zurueck.focus) zurueck.focus({ preventScroll: true });
+      }
+
+      shots.forEach(function (b, n) {
+        b.addEventListener('click', function () { oeffne(n); });
+      });
+      btnPrev.addEventListener('click', function () { zeige(i - 1); });
+      btnNext.addEventListener('click', function () { zeige(i + 1); });
+      btnClose.addEventListener('click', schliesse);
+
+      // Klick auf den Hintergrund schliesst, Klick auf Bild oder Leiste nicht.
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || e.target.classList.contains('lb-fig')) schliesse();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') schliesse();
+        else if (e.key === 'ArrowLeft') zeige(i - 1);
+        else if (e.key === 'ArrowRight') zeige(i + 1);
+        else if (e.key === 'Tab') {
+          // Fokus im Overlay halten: nur die drei Schaltflaechen sind erreichbar.
+          var f = [btnPrev, btnNext, btnClose];
+          var pos = f.indexOf(document.activeElement);
+          if (pos === -1) pos = 0;
+          else pos = e.shiftKey ? pos - 1 : pos + 1;
+          f[(pos + f.length) % f.length].focus();
+          e.preventDefault();
+        }
+      });
+    })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+    }
+  </script>
+
+</body>
+</html>

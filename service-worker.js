@@ -1,12 +1,13 @@
 // Offline-Cache für das Portfolio.
 // Bei jeder Veröffentlichung die Versionsnummer erhöhen, damit Geräte
 // automatisch die neue Fassung bekommen.
-const CACHE = 'portfolio-v5';
+const CACHE = 'portfolio-v6';
 const ASSETS = [
   './',
   './index.html',
   './fotografie.html',
   './video.html',
+  './social-media.html',
   './assets/style.css',
   './assets/fonts/archivo-wdth-latin.woff2',
   './manifest.webmanifest',
@@ -28,7 +29,29 @@ const ASSETS = [
   './assets/img/trainer.webp',
   './assets/img/spielerportraet.webp',
   './assets/img/hirte-poster.webp',
-  './assets/img/hirte-standbild.webp'
+  './assets/img/hirte-standbild.webp',
+  './assets/img/erste-schicht-01-t.webp',
+  './assets/img/erste-schicht-02-t.webp',
+  './assets/img/erste-schicht-03-t.webp',
+  './assets/img/erste-schicht-04-t.webp',
+  './assets/img/erste-schicht-05-t.webp',
+  './assets/img/erste-schicht-06-t.webp',
+  './assets/img/erste-schicht-07-t.webp',
+  './assets/img/erste-schicht-08-t.webp',
+  './assets/img/erste-schicht-01.webp',
+  './assets/img/erste-schicht-02.webp',
+  './assets/img/erste-schicht-03.webp',
+  './assets/img/erste-schicht-04.webp',
+  './assets/img/erste-schicht-05.webp',
+  './assets/img/erste-schicht-06.webp',
+  './assets/img/erste-schicht-07.webp',
+  './assets/img/erste-schicht-08.webp',
+  './assets/img/erste-schicht-infoscreen.webp',
+  './assets/img/erste-schicht-intranet.webp',
+  './assets/img/erste-schicht-fokus-post-t.webp',
+  './assets/img/erste-schicht-fokus-post.webp',
+  './assets/img/erste-schicht-fokus-story-t.webp',
+  './assets/img/erste-schicht-fokus-story.webp'
 ];
 
 // GitHub Pages liefert mit `Cache-Control: max-age=600` aus. Der Browser darf

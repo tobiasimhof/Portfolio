@@ -83,6 +83,13 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
 }
 .site-nav a:hover { color: var(--accent-2); background: var(--bg-card); }
 .site-nav a[aria-current="page"] { color: var(--text); background: var(--bg-card); }
+/* Drei Bereiche passen am Handy nicht mehr neben den Namen (seit v6). Die
+   Navigation bekommt dort eine eigene Zeile und beginnt links unter dem Namen,
+   statt rechts zu haengen. -10 px gleicht das Polster des ersten Links aus. */
+@media (max-width: 479px) {
+  .hd-in { row-gap: 6px; }
+  .site-nav { margin-left: -10px; flex-basis: 100%; }
+}
 
 /* ---------- Grundgeruest ---------- */
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 28px 20px 48px; flex: 1; }
@@ -120,6 +127,9 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
    wie ein Register. Beim Darueberfahren wird die Linie weiss und der Pfeil
    rueckt nach rechts, das zeigt, dass es ein Link ist. */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+/* Drei Kacheln (seit v6): am Handy nimmt die dritte die volle Breite, damit
+   keine halbe Zeile leer bleibt, ab 720 px stehen alle drei nebeneinander. */
+.tiles .tile:nth-child(3):last-child { grid-column: 1 / -1; }
 .tile {
   display: flex; flex-direction: column; gap: 6px;
   border-top: 1px solid var(--line);
@@ -130,6 +140,8 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
   transition: transform .15s, color .15s; }
 @media (min-width: 720px) {
   .tiles { gap: 28px; }
+  .tiles:has(> .tile:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+  .tiles .tile:nth-child(3):last-child { grid-column: auto; }
   .tile { padding-top: 18px; }
   .hero h1 { font-size: 54px; }
 }
@@ -222,3 +234,60 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
 .ft-in { max-width: var(--wrap); margin: 0 auto; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 .ft-in a { color: var(--muted); text-decoration: none; }
 .ft-in a:hover { color: var(--accent-2); }
+
+/* ---------- Social Media (seit v6) ---------- */
+/* Eine Fallstudie pro Abschnitt: Titel, Rollen-Zeile, kurze Textbloecke mit
+   Etikett wie auf der Videografie-Seite, dazwischen die Grafiken. Die Grafiken
+   bringen ihre eigenen Farben mit (Feldkorb gruen und gelb), die Oberflaeche
+   bleibt schwarz und weiss wie ueberall. */
+.case-h { margin: 34px 0 4px; font-size: 23px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.case .role { font-size: 13px; color: var(--muted); font-weight: 500; margin: 0 0 6px; }
+.case .what { margin: 22px 0 4px; font-size: 13.5px; font-weight: 650; color: var(--text); font-stretch: var(--w-head); }
+.case .txt { margin: 0 0 12px; font-size: 14.5px; color: #dcdce0; max-width: 40em; }
+.case figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.case figure { margin: 0; min-width: 0; }
+
+/* Carousel: eine waagerechte Reihe zum Wischen, wie auf Instagram. Am Handy
+   ragt die naechste Folie ein Stueck herein, daran sieht man, dass es
+   weitergeht. scroll-snap laesst jede Folie sauber am linken Rand einrasten. */
+.strip {
+  display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: 0;
+  padding-bottom: 4px; scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip > .shot { flex: 0 0 auto; width: min(78%, 340px); scroll-snap-align: start; }
+.strip-bar { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.strip-count { font-size: 12.5px; color: var(--muted); margin-right: auto; }
+.strip-btn {
+  border: 1px solid var(--line); background: var(--bg-card); color: var(--text);
+  width: 38px; height: 38px; border-radius: 10px; font-size: 16px; line-height: 1;
+  cursor: pointer; flex: none;
+}
+.strip-btn:hover { border-color: var(--accent); }
+.strip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.strip-btn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+
+/* Intranet-Beitrag: Kopfbild und Text wie ein Artikel im Intranet. Der Text
+   steht auf dem Cremeton der Kampagne (#FAF6EE) in deren Gruen, damit er
+   als Teil der Arbeit gelesen wird und nicht als Text der Seite. */
+.post { max-width: 620px; }
+.case .post { margin-top: 30px; }
+.post .shot img { border-radius: var(--r-img) var(--r-img) 0 0; }
+.post-txt {
+  background: #faf6ee; color: #1f4d3a; padding: 18px 20px 20px;
+  border-radius: 0 0 var(--r-img) var(--r-img); font-size: 14px; line-height: 1.55;
+  font-stretch: var(--w-text);
+}
+.post-txt p { margin: 0 0 10px; }
+.post-txt ul { margin: 0 0 10px; padding-left: 1.1em; }
+.post-txt li { margin-bottom: 4px; }
+.post-txt .gruss { margin: 0; font-weight: 600; }
+
+/* Post und Story nebeneinander, gleich hoch: Die Spalten verhalten sich wie
+   die Seitenverhaeltnisse 4:5 zu 9:16, also 0,8 zu 0,5625. */
+.duo { display: grid; gap: 12px; grid-template-columns: 1.422fr 1fr; align-items: start; max-width: 620px; }
+
+.src { margin: 30px 0 0; font-size: 12px; color: var(--muted); max-width: 46em; }
+.src a { color: var(--muted); }
+.src a:hover { color: var(--accent-2); }

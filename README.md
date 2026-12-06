@@ -10,6 +10,11 @@ am Gegenüber vorbei), damit der erste Eindruck „Bild und Ton“ sagt. Weil di
 von EditStock sind, steht darunter die Quelle. Bis v4 stand dort ein schwarzweißes
 Standbild aus dem Rheinhessen-Clip.
 
+**Seit v6 gibt es einen dritten Bereich, Social Media**, für Bewerbungen in interner
+Kommunikation und Marketing. Er zeigt die Fallstudie **„Erste Schicht“**, eine
+Onboarding-Kampagne für Azubis der **fiktiven** Supermarktkette Feldkorb. Regeln dafür
+stehen unter „Schritt 4 · Social Media“.
+
 Live unter **https://tobiasimhof.github.io/Portfolio/** (GitHub Pages aus `main`).
 
 **Herkunft:** Bis zur Version 71 lag das Portfolio zusammen mit der Lern-App
@@ -61,9 +66,10 @@ raus, Nutzer-Wunsch; Dateien und Texte liegen in der Historie (Stand v4).
 
 ## Stand
 
-> Stand nach **v5** (seit v1 getrennt von ColorGrade): Startseite mit Name, einem Satz, dem
-> Standbild aus „Der Hirte“ und zwei Kacheln. Fotografie-Galerie mit sechs Bildern und Lightbox,
-> Videografie mit einem Clip („Der Hirte“), 404-Seite, Link-Vorschau, eigene Schrift (Archivo),
+> Stand nach **v6** (seit v1 getrennt von ColorGrade): Startseite mit Name, einem Satz, dem
+> Standbild aus „Der Hirte“ und drei Kacheln. Fotografie-Galerie mit sechs Bildern und Lightbox,
+> Videografie mit einem Clip („Der Hirte“), Social Media mit der Fallstudie „Erste Schicht“,
+> 404-Seite, Link-Vorschau, eigene Schrift (Archivo),
 > Icon „PF“. Der Feinschliff-Fahrplan aus der Zeit in `colorgrade` ist durch. Offen
 > ist nichts, neue Punkte kommen nur noch aus dem Feedback des Nutzers.
 
@@ -168,6 +174,37 @@ So kommt ein Clip herein, damit der nächste gleich aussieht:
   Die Datei darum mit `ffmpeg -v error -i clip.mp4 -f null -` prüfen.
 - Der Ton des Match Cuts ist leise (Mittel −37 dB, Spitze −26 dB), das ist Raumton
   aus dem Wohnzimmer und so gelassen.
+
+**Schritt 4 · Social Media** (seit v6, Seite `social-media.html`)
+Eine Fallstudie: **„Erste Schicht“**, Onboarding-Kampagne für Azubis, entworfen für die
+erfundene Supermarktkette **Feldkorb**. Carousel mit acht Folien (4:5), Willkommensfolie
+für den Infoscreen (16:9), Intranet-Beitrag mit Kopfbild und Text, „Team im Fokus“ als
+Post (4:5) und Story (9:16). Konzept und Texte liegen im Claude-Doc „Erste Schicht,
+Onboarding-Konzept für Azubis“, die Grafiken in Canva.
+
+Regeln, die für diese Seite gelten:
+- **Keine Fotos von Menschen**, weder fremde noch bekannte (Nutzer-Vorgabe, Datenschutz
+  und einfacher zu veröffentlichen). Das gelbe Namensschild ersetzt das Porträt.
+- **Feldkorb und alle Namen sind erfunden.** Das steht auf der Seite, damit niemand eine
+  echte Kette dahinter vermutet.
+- **KI-Hilfe wird benannt**, wie fremdes Material bei den Clips: Der Abschnitt „Meine
+  Rolle“ sagt, dass Konzept und Texte mit Claude und die Gestaltung mit Canva entstanden
+  sind.
+- **Zahlen mit Quelle.** Die Lösungsquote stammt aus KOFA Kompakt 2/2026, die Vergütung
+  auf Folie 6 aus der IHK-Übersicht der Tarifwerte. Beide stehen als Links am Seitenende.
+- Die Seite ist **länger als die anderen**. Eine Fallstudie für interne Kommunikation
+  braucht Anlass, Idee und Messung, sonst sieht man nur Grafiken. Die Texte sind in
+  kurze Blöcke mit Etikett geteilt („Worum es ging“, „Die Idee“ …), wie bei der Videografie.
+
+Neue Grafiken kommen über `scripts/make_social.py` herein: Canva-Export als PNG in die
+`GRAFIKEN`-Tabelle eintragen, Skript mit dem Quellordner aufrufen. Es legt eine 1600er
+Fassung für die Lightbox und eine 900er für die Seite an, beides WebP in Qualität 82 (Text
+in Grafiken franst darunter an den Kanten aus). Die zwölf Dateien wiegen zusammen 1,2 MB.
+
+Das Carousel ist eine waagerechte Reihe mit `scroll-snap` (`.strip`), am Handy ragt die
+nächste Folie herein. Pfeile und Zähler darunter, jede Folie öffnet die Lightbox, die
+durch alle Grafiken der Seite blättert. Der Intranet-Text steht im Cremeton und Grün der
+Kampagne (`.post-txt`), damit er als Teil der Arbeit gelesen wird.
 
 **Schritt 5 · Feinschliff: der Fahrplan zur seriösen Seite** (festgelegt in v65, sieben Punkte)
 Inhalte sind fertig, ab hier geht es nur noch um den Eindruck. Reihenfolge: erst was
@@ -316,8 +353,8 @@ sagt damit „Bild und Ton“ statt nur „Bild“.
 
 | Datei | Zweck |
 |-------|-------|
-| `index.html` | Startseite: Name, ein Satz, ein Standbild (`hirte-standbild.webp`), zwei Kacheln |
-| `fotografie.html` · `video.html` | die Unterseiten |
+| `index.html` | Startseite: Name, ein Satz, ein Standbild (`hirte-standbild.webp`), drei Kacheln |
+| `fotografie.html` · `video.html` · `social-media.html` | die Unterseiten |
 | `404.html` | Fehlerseite für falsche Adressen, mit `<base href="/Portfolio/">` |
 | `assets/style.css` | gemeinsames Design aller Seiten |
 | `assets/img/` · `assets/video/` | Bilder und Clips (Clips als H.264-MP4, 5 bis 10 MB) |
@@ -328,6 +365,7 @@ sagt damit „Bild und Ton“ statt nur „Bild“.
 | `icons/` | Icons „PF“ (aus `scripts/make_icons.py` erzeugt, Buchstaben in `TEXT`) |
 | `scripts/make_icons.py` | erzeugt die Icons neu (fontTools, liest die Archivo-Datei) |
 | `scripts/make_photos.py` | macht aus den Originalfotos die WebP-Dateien der Galerie, mit Qualitätsangabe je Bild |
+| `scripts/make_social.py` | macht aus den Canva-Exporten die WebP-Dateien der Social-Media-Seite |
 
 ## Änderungsverlauf
 
@@ -336,6 +374,7 @@ sagt damit „Bild und Ton“ statt nur „Bild“.
 
 | Version | Was |
 |---------|-----|
+| **v6** | **Dritter Bereich Social Media** (Nutzer-Wunsch, für Bewerbungen in interner Kommunikation und Marketing). Neue Seite `social-media.html` mit der Fallstudie „Erste Schicht“: Onboarding-Kampagne für Azubis der fiktiven Supermarktkette Feldkorb, Carousel mit acht Folien zum Wischen (`.strip`, Pfeile und Zähler), Willkommensfolie für den Infoscreen, Intranet-Beitrag mit Kopfbild und Text, „Team im Fokus“ als Post und Story, dazu Anlass, Idee, Messung, Rolle und Quellen. Alle Grafiken mit Lightbox. Zwölf Canva-Exporte über das neue `scripts/make_social.py` als WebP (1,2 MB zusammen), Link-Vorschau `og/social-media.jpg` aus den ersten drei Folien. **Navigation auf allen Seiten** um Social Media ergänzt, am Handy steht sie jetzt in einer eigenen Zeile links unter dem Namen, weil drei Bereiche nicht mehr daneben passen. **Startseite und 404-Seite** mit drei Kacheln, ab 720 px nebeneinander, am Handy die dritte über die volle Breite. Satz auf der Startseite um „eine Kampagne für die interne Kommunikation“ ergänzt, Beschreibung ebenso. Geprüft bei 1280 und 390 px: alle Seiten HTTP 200, keine Konsolenfehler, kein Überlauf; Carousel und Lightbox per Playwright durchgeklickt. |
 | **v5** | **Zugeschnitten auf eine Bewerbung beim SWR** (Nutzer-Wunsch). **(1) Videografie:** nur noch „Der Hirte“. „Atmosphäre auf den Beat“ (Rheinhessen) und „Match Cut im Wohnzimmer“ sind raus, samt Videos und Vorschaubildern. Neuer Einleitungssatz: „Manchmal arbeite ich an eigenen Projekten, um bestimmte Dinge besser zu verstehen. Bei dieser Übung habe ich versucht zu verstehen, wie aus verschiedenen Tonebenen und B-Rolls ein fertiges Interview entsteht.“ **(2) Startseite:** Das schwarzweiße Trauben-Standbild ist ersetzt durch ein **Standbild aus dem Interview** (15,5 s, Mund geschlossen, Blick am Gegenüber vorbei, Platz in Blickrichtung), 4:5 aus dem 960 × 540 Clip geschnitten, also **432 × 540** (bei 280 px reicht das bis 1,5fache Pixeldichte, mehr gibt der Clip nicht her), 24 KB. Unterschrift „Standbild aus ‚Der Hirte‘ · Aufnahmen: EditStock“. Kachel Videografie: „Interview, Schnitt und Ton“ statt „Clips, Schnitt und Grading“, auch auf der 404-Seite. **(3) Fotografie:** Das Mannschaftsfoto ist raus, die Seite endet mit dem Porträt. Der Eintrag in `scripts/make_photos.py` ist mit raus. **(4) Link-Vorschau:** `og/start.jpg` zeigt das neue Standbild, `og/video.jpg` das Vorschaubild des Clips statt der Titeltafel „Rheinhessen“; Beschreibung und Bildtexte nachgezogen. Gelöschte Dateien liegen in der Historie (Stand v4). |
 | **v4** | **Dritter Clip „Der Hirte“ als Aufmacher der Videografie-Seite.** Ein ganzes Interview mit B-Roll, J- und L-Cuts und eigener Tonebene (Geräusche, Effekte, Musik), 1:38 min, 960 × 540, 7,6 MB. Aufnahmen von **EditStock** (Übungsmaterial, laut Lizenz darf die Arbeit im Reel und auf der eigenen Website gezeigt werden), die Quelle steht im Text und im Abspann des Clips. Der Canva-Export war schon klein und stark komprimiert, deshalb **nicht neu kodiert**, sondern nur mit `-c copy -movflags +faststart` umgepackt (Videospur bitgleich). Vorschaubild `hirte-poster.webp` aus Sekunde 13 (Interview). Die Karte steht über die volle Breite (`.card.aufmacher`; nicht `.lead`, das ist die Klasse des Einleitungstexts). Match Cut bleibt bewusst: einziges selbst gedrehtes Material. |
 | **v3** | **Installation am Galaxy Tab (Chrome) schlug sofort fehl** („App konnte nicht geöffnet werden“), ColorGrade ließ sich dagegen installieren. Das Manifest an ColorGrade angeglichen, wo es sich unterschied: Name ohne Mittelpunkt („Tobias Imhof Portfolio“), nur die Standard-Kategorie `photo` (`portfolio` gibt es nicht). Dazu hängen alle Icon-Adressen jetzt an `?v=2`, damit Chrome, Service-Worker und Googles Server für die App-Installation garantiert dieselbe PF-Datei sehen und keine alte TI-Fassung aus einem Zwischenspeicher. Ändern sich die Icons wieder, die Zahl hochzählen (Manifest, Seitenköpfe, `ASSETS`). |
