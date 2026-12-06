@@ -187,19 +187,27 @@ für den Infoscreen (16:9), Intranet-Beitrag mit Kopfbild und Text, „Team im F
 Post (4:5) und Story (9:16). Konzept und Texte liegen im Claude-Doc „Erste Schicht,
 Onboarding-Konzept für Azubis“, die Grafiken in Canva.
 
+Aufbau der Seite (Nutzer-Vorgaben nach der ersten Fassung): Titel, ein Einleitungssatz,
+„Erste Schicht“ mit der Zeile „Onboarding-Kampagne für Azubis“, **direkt danach das
+Carousel**. Darunter „Die Idee“ in drei Sätzen, dann „Im Markt“ (Infoscreen und Intranet),
+„Team im Fokus“ und zum Schluss „Ohne Menschen“. **Bewusst weggelassen:** ein Absatz zum
+Anlass mit Statistik, Erfolgsmessung, „Meine Rolle“ und Quellen. Die Seite soll die
+kreative Arbeit zeigen, Einleitung und Anlass klangen doppelt.
+
 Regeln, die für diese Seite gelten:
-- **Keine Fotos von Menschen**, weder fremde noch bekannte (Nutzer-Vorgabe, Datenschutz
-  und einfacher zu veröffentlichen). Das gelbe Namensschild ersetzt das Porträt.
-- **Feldkorb und alle Namen sind erfunden.** Das steht auf der Seite, damit niemand eine
-  echte Kette dahinter vermutet.
-- **KI-Hilfe wird benannt**, wie fremdes Material bei den Clips: Der Abschnitt „Meine
-  Rolle“ sagt, dass Konzept und Texte mit Claude und die Gestaltung mit Canva entstanden
-  sind.
-- **Zahlen mit Quelle.** Die Lösungsquote stammt aus KOFA Kompakt 2/2026, die Vergütung
-  auf Folie 6 aus der IHK-Übersicht der Tarifwerte. Beide stehen als Links am Seitenende.
-- Die Seite ist **länger als die anderen**. Eine Fallstudie für interne Kommunikation
-  braucht Anlass, Idee und Messung, sonst sieht man nur Grafiken. Die Texte sind in
-  kurze Blöcke mit Etikett geteilt („Worum es ging“, „Die Idee“ …), wie bei der Videografie.
+- **Kanäle müssen stimmen.** Das Carousel enthält Namen, Uhrzeiten und Abläufe aus dem
+  Markt, deshalb läuft es **intern in der Mitarbeiter-App** und nicht auf Instagram.
+  Öffentlich auf Instagram ist nur „Team im Fokus“. Infoscreen und Intranet sind für die
+  Belegschaft.
+- **Keine Menschen auf den Motiven**, weder Fotos echter Personen (DSGVO) noch
+  KI-generierte Menschen (Nutzer-Entscheidung). Das gelbe Namensschild ersetzt das
+  Porträt. Das steht als Schlussabsatz auf der Seite.
+- **Feldkorb und alle Namen sind erfunden.** Der Einleitungssatz sagt das.
+- **Texte ohne KI-Klang:** kurze Sätze, keine Doppelpunkt-Einleitungen, kein Komma vor
+  „und“ zwischen zwei Hauptsätzen.
+- Konzept und Texte sind mit Claude entstanden, die Grafiken in Canva. Der Abschnitt
+  „Meine Rolle“, der das sagte, ist auf Wunsch des Nutzers raus; der Hinweis steht damit
+  nicht mehr auf der Seite.
 
 Neue Grafiken kommen über `scripts/make_social.py` herein: Canva-Export als PNG in die
 `GRAFIKEN`-Tabelle eintragen, Skript mit dem Quellordner aufrufen. Es legt eine 1600er
@@ -379,7 +387,7 @@ sagt damit „Bild und Ton“ statt nur „Bild“.
 
 | Version | Was |
 |---------|-----|
-| **v6** | **Neuer Bereich Social Media an erster Stelle** (Nutzer-Wunsch, für Bewerbungen in interner Kommunikation und Marketing; Fotografie und Video bleiben sichtbar). Neue Seite `social-media.html` mit der Fallstudie „Erste Schicht“: Onboarding-Kampagne für Azubis der fiktiven Supermarktkette Feldkorb, Carousel mit acht Folien zum Wischen (`.strip`, Pfeile und Zähler), Willkommensfolie für den Infoscreen, Intranet-Beitrag mit Kopfbild und Text, „Team im Fokus“ als Post und Story, dazu Anlass, Idee, Messung, Rolle und Quellen. Alle Grafiken mit Lightbox. Zwölf Canva-Exporte über das neue `scripts/make_social.py` als WebP (1,2 MB zusammen), Link-Vorschau `og/social-media.jpg` aus den ersten drei Folien. **Navigation auf allen Seiten** um Social Media ergänzt, am Handy steht sie jetzt in einer eigenen Zeile links unter dem Namen, weil drei Bereiche nicht mehr daneben passen. Reihenfolge überall Social Media, Fotografie, Videografie. **Startseite und 404-Seite** mit drei Kacheln, ab 720 px nebeneinander, am Handy Social Media über die volle Breite und die anderen zwei darunter. Satz auf der Startseite: „Eine Kampagne für die interne Kommunikation, Sportfotografie für das Portal FuPa und erste eigene Videoarbeiten.“ Beschreibung in derselben Reihenfolge. Geprüft bei 1280 und 390 px: alle Seiten HTTP 200, keine Konsolenfehler, kein Überlauf; Carousel und Lightbox per Playwright durchgeklickt. |
+| **v6** | **Neuer Bereich Social Media an erster Stelle** (Nutzer-Wunsch, für Bewerbungen in interner Kommunikation und Marketing; Fotografie und Video bleiben sichtbar). Neue Seite `social-media.html` mit der Fallstudie „Erste Schicht“: Onboarding-Kampagne für Azubis der fiktiven Supermarktkette Feldkorb. Titel, Einleitungssatz, dann sofort das Carousel mit acht Folien zum Wischen (`.strip`, Pfeile und Zähler), darunter „Die Idee“ in drei Sätzen (Carousel läuft intern in der Mitarbeiter-App, weil Namen und Arbeitszeiten darin stehen), „Im Markt“ mit Infoscreen und Intranet-Beitrag, „Team im Fokus“ als öffentlicher Instagram-Post und Story, Schlussabsatz „Ohne Menschen“ (DSGVO, keine KI-Menschen). Alle Grafiken mit Lightbox. Nach dem ersten Blick des Nutzers raus: Anlass mit Statistik, Erfolgsmessung, „Meine Rolle“, Quellen. Zwölf Canva-Exporte über das neue `scripts/make_social.py` als WebP (1,2 MB zusammen), Link-Vorschau `og/social-media.jpg` aus den ersten drei Folien. **Navigation auf allen Seiten** in der Reihenfolge Social Media, Fotografie, Videografie, am Handy in einer eigenen Zeile links unter dem Namen. **Startseite und 404-Seite** mit drei Kacheln **nebeneinander, auch am Handy** (dort Begriff und Erklärung eine Stufe kleiner). Satz auf der Startseite: „Eine Kampagne für die interne Kommunikation, Sportfotografie für das Portal FuPa und erste eigene Videoarbeiten.“ Geprüft bei 1280, 390 und 360 px: alle Seiten HTTP 200, keine Konsolenfehler, kein Überlauf; Carousel und Lightbox per Playwright durchgeklickt. |
 | **v5** | **Zugeschnitten auf eine Bewerbung beim SWR** (Nutzer-Wunsch). **(1) Videografie:** nur noch „Der Hirte“. „Atmosphäre auf den Beat“ (Rheinhessen) und „Match Cut im Wohnzimmer“ sind raus, samt Videos und Vorschaubildern. Neuer Einleitungssatz: „Manchmal arbeite ich an eigenen Projekten, um bestimmte Dinge besser zu verstehen. Bei dieser Übung habe ich versucht zu verstehen, wie aus verschiedenen Tonebenen und B-Rolls ein fertiges Interview entsteht.“ **(2) Startseite:** Das schwarzweiße Trauben-Standbild ist ersetzt durch ein **Standbild aus dem Interview** (15,5 s, Mund geschlossen, Blick am Gegenüber vorbei, Platz in Blickrichtung), 4:5 aus dem 960 × 540 Clip geschnitten, also **432 × 540** (bei 280 px reicht das bis 1,5fache Pixeldichte, mehr gibt der Clip nicht her), 24 KB. Unterschrift „Standbild aus ‚Der Hirte‘ · Aufnahmen: EditStock“. Kachel Videografie: „Interview, Schnitt und Ton“ statt „Clips, Schnitt und Grading“, auch auf der 404-Seite. **(3) Fotografie:** Das Mannschaftsfoto ist raus, die Seite endet mit dem Porträt. Der Eintrag in `scripts/make_photos.py` ist mit raus. **(4) Link-Vorschau:** `og/start.jpg` zeigt das neue Standbild, `og/video.jpg` das Vorschaubild des Clips statt der Titeltafel „Rheinhessen“; Beschreibung und Bildtexte nachgezogen. Gelöschte Dateien liegen in der Historie (Stand v4). |
 | **v4** | **Dritter Clip „Der Hirte“ als Aufmacher der Videografie-Seite.** Ein ganzes Interview mit B-Roll, J- und L-Cuts und eigener Tonebene (Geräusche, Effekte, Musik), 1:38 min, 960 × 540, 7,6 MB. Aufnahmen von **EditStock** (Übungsmaterial, laut Lizenz darf die Arbeit im Reel und auf der eigenen Website gezeigt werden), die Quelle steht im Text und im Abspann des Clips. Der Canva-Export war schon klein und stark komprimiert, deshalb **nicht neu kodiert**, sondern nur mit `-c copy -movflags +faststart` umgepackt (Videospur bitgleich). Vorschaubild `hirte-poster.webp` aus Sekunde 13 (Interview). Die Karte steht über die volle Breite (`.card.aufmacher`; nicht `.lead`, das ist die Klasse des Einleitungstexts). Match Cut bleibt bewusst: einziges selbst gedrehtes Material. |
 | **v3** | **Installation am Galaxy Tab (Chrome) schlug sofort fehl** („App konnte nicht geöffnet werden“), ColorGrade ließ sich dagegen installieren. Das Manifest an ColorGrade angeglichen, wo es sich unterschied: Name ohne Mittelpunkt („Tobias Imhof Portfolio“), nur die Standard-Kategorie `photo` (`portfolio` gibt es nicht). Dazu hängen alle Icon-Adressen jetzt an `?v=2`, damit Chrome, Service-Worker und Googles Server für die App-Installation garantiert dieselbe PF-Datei sehen und keine alte TI-Fassung aus einem Zwischenspeicher. Ändern sich die Icons wieder, die Zahl hochzählen (Manifest, Seitenköpfe, `ASSETS`). |

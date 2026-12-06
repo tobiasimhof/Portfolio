@@ -127,11 +127,12 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
    wie ein Register. Beim Darueberfahren wird die Linie weiss und der Pfeil
    rueckt nach rechts, das zeigt, dass es ein Link ist. */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
-/* Drei Kacheln (seit v6): am Handy nimmt die erste, Social Media, die volle
-   Breite. Sie steht vorn, weil die Bewerbungen auf interne Kommunikation und
-   Marketing zielen, und keine halbe Zeile bleibt leer. Ab 720 px stehen alle
-   drei nebeneinander. */
-.tiles .tile:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+/* Drei Kacheln (seit v6): immer nebeneinander, auch am Handy (Nutzer-Wunsch).
+   Social Media steht vorn, weil die Bewerbungen auf interne Kommunikation und
+   Marketing zielen. Am Handy sind Begriff und Erklaerung dafuer kleiner, siehe
+   unten bei .tile .td. minmax(0, 1fr) laesst die Spalten schmaler werden als
+   ihr laengstes Wort, sonst schiebt „Videografie“ die Seite auf. */
+.tiles:has(> .tile:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; }
 .tile {
   display: flex; flex-direction: column; gap: 6px;
   border-top: 1px solid var(--line);
@@ -142,8 +143,7 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
   transition: transform .15s, color .15s; }
 @media (min-width: 720px) {
   .tiles { gap: 28px; }
-  .tiles:has(> .tile:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
-  .tiles .tile:first-child:nth-last-child(3) { grid-column: auto; }
+  .tiles:has(> .tile:nth-child(3)) { gap: 28px; }
   .tile { padding-top: 18px; }
   .hero h1 { font-size: 54px; }
 }
@@ -153,6 +153,12 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
 /* Der Begriff ist jetzt das Auffaellige an der Kachel, nicht mehr ein Symbol. */
 .tile .tn { font-size: clamp(21px, 5.6vw, 27px); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; }
 .tile .td { font-size: 13px; color: var(--muted); line-height: 1.45; }
+/* Drei Spalten am Handy: Begriff und Erklaerung eine Stufe kleiner, damit
+   „Social Media“ samt Pfeil in eine Spalte von gut 100 px passt. */
+@media (max-width: 719px) {
+  .tiles:has(> .tile:nth-child(3)) .tile .tn { font-size: clamp(15px, 4.2vw, 21px); }
+  .tiles:has(> .tile:nth-child(3)) .tile .td { font-size: 12px; }
+}
 
 /* ---------- Karten ---------- */
 /* Ohne Rahmen und hellen Grund (v68): Der Clip ist der Kasten, der Text steht
