@@ -127,9 +127,11 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
    wie ein Register. Beim Darueberfahren wird die Linie weiss und der Pfeil
    rueckt nach rechts, das zeigt, dass es ein Link ist. */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
-/* Drei Kacheln (seit v6): am Handy nimmt die dritte die volle Breite, damit
-   keine halbe Zeile leer bleibt, ab 720 px stehen alle drei nebeneinander. */
-.tiles .tile:nth-child(3):last-child { grid-column: 1 / -1; }
+/* Drei Kacheln (seit v6): am Handy nimmt die erste, Social Media, die volle
+   Breite. Sie steht vorn, weil die Bewerbungen auf interne Kommunikation und
+   Marketing zielen, und keine halbe Zeile bleibt leer. Ab 720 px stehen alle
+   drei nebeneinander. */
+.tiles .tile:first-child:nth-last-child(3) { grid-column: 1 / -1; }
 .tile {
   display: flex; flex-direction: column; gap: 6px;
   border-top: 1px solid var(--line);
@@ -141,7 +143,7 @@ h1, h2, h3, .brand, .page-h, .sec-h, .site-nav a, .tile .tn, .card h3,
 @media (min-width: 720px) {
   .tiles { gap: 28px; }
   .tiles:has(> .tile:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
-  .tiles .tile:nth-child(3):last-child { grid-column: auto; }
+  .tiles .tile:first-child:nth-last-child(3) { grid-column: auto; }
   .tile { padding-top: 18px; }
   .hero h1 { font-size: 54px; }
 }

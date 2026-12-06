@@ -10,10 +10,14 @@ am Gegenüber vorbei), damit der erste Eindruck „Bild und Ton“ sagt. Weil di
 von EditStock sind, steht darunter die Quelle. Bis v4 stand dort ein schwarzweißes
 Standbild aus dem Rheinhessen-Clip.
 
-**Seit v6 gibt es einen dritten Bereich, Social Media**, für Bewerbungen in interner
-Kommunikation und Marketing. Er zeigt die Fallstudie **„Erste Schicht“**, eine
-Onboarding-Kampagne für Azubis der **fiktiven** Supermarktkette Feldkorb. Regeln dafür
-stehen unter „Schritt 4 · Social Media“.
+**Seit v6 steht Social Media an erster Stelle**, vor Fotografie und Videografie, in
+Menü, Kacheln und im Satz auf der Startseite. Der Nutzer bewirbt sich jetzt vor allem
+auf Stellen in interner Kommunikation und Marketing. Fotografie und Video bleiben
+bewusst sichtbar (Nutzer-Entscheidung): Wer alle drei Bereiche sieht, versteht, dass
+er Beiträge nicht nur gestaltet, sondern auch weiß, wie die Bilder dafür entstehen.
+Der Bereich zeigt die Fallstudie **„Erste Schicht“**, eine Onboarding-Kampagne für
+Azubis der **fiktiven** Supermarktkette Feldkorb. Regeln dafür stehen unter
+„Schritt 4 · Social Media“. Was oben zum SWR steht, ist der Stand von v5.
 
 Live unter **https://tobiasimhof.github.io/Portfolio/** (GitHub Pages aus `main`).
 
@@ -38,7 +42,8 @@ zweites Mal wirkt es wie Füllmaterial, und die Startseite soll in zwei Sekunden
 sagen, was es zu sehen gibt.
 
 **Jede Seite hat denselben Kopf:** links der Name **Tobias Imhof**, der zur Startseite
-führt, rechts die Navigation Fotografie · Videografie. Wer eine Seite ergänzt, baut
+führt, rechts die Navigation Social Media · Fotografie · Videografie (am Handy in einer
+eigenen Zeile darunter). Wer eine Seite ergänzt, baut
 diesen Kopf mit ein.
 
 **Was über den Nutzer bekannt ist** (für Texte auf der Seite): Schwerpunkt
@@ -374,7 +379,7 @@ sagt damit „Bild und Ton“ statt nur „Bild“.
 
 | Version | Was |
 |---------|-----|
-| **v6** | **Dritter Bereich Social Media** (Nutzer-Wunsch, für Bewerbungen in interner Kommunikation und Marketing). Neue Seite `social-media.html` mit der Fallstudie „Erste Schicht“: Onboarding-Kampagne für Azubis der fiktiven Supermarktkette Feldkorb, Carousel mit acht Folien zum Wischen (`.strip`, Pfeile und Zähler), Willkommensfolie für den Infoscreen, Intranet-Beitrag mit Kopfbild und Text, „Team im Fokus“ als Post und Story, dazu Anlass, Idee, Messung, Rolle und Quellen. Alle Grafiken mit Lightbox. Zwölf Canva-Exporte über das neue `scripts/make_social.py` als WebP (1,2 MB zusammen), Link-Vorschau `og/social-media.jpg` aus den ersten drei Folien. **Navigation auf allen Seiten** um Social Media ergänzt, am Handy steht sie jetzt in einer eigenen Zeile links unter dem Namen, weil drei Bereiche nicht mehr daneben passen. **Startseite und 404-Seite** mit drei Kacheln, ab 720 px nebeneinander, am Handy die dritte über die volle Breite. Satz auf der Startseite um „eine Kampagne für die interne Kommunikation“ ergänzt, Beschreibung ebenso. Geprüft bei 1280 und 390 px: alle Seiten HTTP 200, keine Konsolenfehler, kein Überlauf; Carousel und Lightbox per Playwright durchgeklickt. |
+| **v6** | **Neuer Bereich Social Media an erster Stelle** (Nutzer-Wunsch, für Bewerbungen in interner Kommunikation und Marketing; Fotografie und Video bleiben sichtbar). Neue Seite `social-media.html` mit der Fallstudie „Erste Schicht“: Onboarding-Kampagne für Azubis der fiktiven Supermarktkette Feldkorb, Carousel mit acht Folien zum Wischen (`.strip`, Pfeile und Zähler), Willkommensfolie für den Infoscreen, Intranet-Beitrag mit Kopfbild und Text, „Team im Fokus“ als Post und Story, dazu Anlass, Idee, Messung, Rolle und Quellen. Alle Grafiken mit Lightbox. Zwölf Canva-Exporte über das neue `scripts/make_social.py` als WebP (1,2 MB zusammen), Link-Vorschau `og/social-media.jpg` aus den ersten drei Folien. **Navigation auf allen Seiten** um Social Media ergänzt, am Handy steht sie jetzt in einer eigenen Zeile links unter dem Namen, weil drei Bereiche nicht mehr daneben passen. Reihenfolge überall Social Media, Fotografie, Videografie. **Startseite und 404-Seite** mit drei Kacheln, ab 720 px nebeneinander, am Handy Social Media über die volle Breite und die anderen zwei darunter. Satz auf der Startseite: „Eine Kampagne für die interne Kommunikation, Sportfotografie für das Portal FuPa und erste eigene Videoarbeiten.“ Beschreibung in derselben Reihenfolge. Geprüft bei 1280 und 390 px: alle Seiten HTTP 200, keine Konsolenfehler, kein Überlauf; Carousel und Lightbox per Playwright durchgeklickt. |
 | **v5** | **Zugeschnitten auf eine Bewerbung beim SWR** (Nutzer-Wunsch). **(1) Videografie:** nur noch „Der Hirte“. „Atmosphäre auf den Beat“ (Rheinhessen) und „Match Cut im Wohnzimmer“ sind raus, samt Videos und Vorschaubildern. Neuer Einleitungssatz: „Manchmal arbeite ich an eigenen Projekten, um bestimmte Dinge besser zu verstehen. Bei dieser Übung habe ich versucht zu verstehen, wie aus verschiedenen Tonebenen und B-Rolls ein fertiges Interview entsteht.“ **(2) Startseite:** Das schwarzweiße Trauben-Standbild ist ersetzt durch ein **Standbild aus dem Interview** (15,5 s, Mund geschlossen, Blick am Gegenüber vorbei, Platz in Blickrichtung), 4:5 aus dem 960 × 540 Clip geschnitten, also **432 × 540** (bei 280 px reicht das bis 1,5fache Pixeldichte, mehr gibt der Clip nicht her), 24 KB. Unterschrift „Standbild aus ‚Der Hirte‘ · Aufnahmen: EditStock“. Kachel Videografie: „Interview, Schnitt und Ton“ statt „Clips, Schnitt und Grading“, auch auf der 404-Seite. **(3) Fotografie:** Das Mannschaftsfoto ist raus, die Seite endet mit dem Porträt. Der Eintrag in `scripts/make_photos.py` ist mit raus. **(4) Link-Vorschau:** `og/start.jpg` zeigt das neue Standbild, `og/video.jpg` das Vorschaubild des Clips statt der Titeltafel „Rheinhessen“; Beschreibung und Bildtexte nachgezogen. Gelöschte Dateien liegen in der Historie (Stand v4). |
 | **v4** | **Dritter Clip „Der Hirte“ als Aufmacher der Videografie-Seite.** Ein ganzes Interview mit B-Roll, J- und L-Cuts und eigener Tonebene (Geräusche, Effekte, Musik), 1:38 min, 960 × 540, 7,6 MB. Aufnahmen von **EditStock** (Übungsmaterial, laut Lizenz darf die Arbeit im Reel und auf der eigenen Website gezeigt werden), die Quelle steht im Text und im Abspann des Clips. Der Canva-Export war schon klein und stark komprimiert, deshalb **nicht neu kodiert**, sondern nur mit `-c copy -movflags +faststart` umgepackt (Videospur bitgleich). Vorschaubild `hirte-poster.webp` aus Sekunde 13 (Interview). Die Karte steht über die volle Breite (`.card.aufmacher`; nicht `.lead`, das ist die Klasse des Einleitungstexts). Match Cut bleibt bewusst: einziges selbst gedrehtes Material. |
 | **v3** | **Installation am Galaxy Tab (Chrome) schlug sofort fehl** („App konnte nicht geöffnet werden“), ColorGrade ließ sich dagegen installieren. Das Manifest an ColorGrade angeglichen, wo es sich unterschied: Name ohne Mittelpunkt („Tobias Imhof Portfolio“), nur die Standard-Kategorie `photo` (`portfolio` gibt es nicht). Dazu hängen alle Icon-Adressen jetzt an `?v=2`, damit Chrome, Service-Worker und Googles Server für die App-Installation garantiert dieselbe PF-Datei sehen und keine alte TI-Fassung aus einem Zwischenspeicher. Ändern sich die Icons wieder, die Zahl hochzählen (Manifest, Seitenköpfe, `ASSETS`). |
